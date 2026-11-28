@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy | Divide</title>
-<meta name="description" content="What the Divide extension and dividepay.ai collect, what they don't, where data goes, and what you can do about it.">
+<meta name="description" content="What the Divide extension and dividepay.ai collect, what never leaves your device, who handles your data, and how to have it deleted.">
 <meta name="theme-color" content="#05211A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F5E4F'/%3E%3Crect x='28' y='14' width='8' height='24' rx='4' fill='%233FD3A8'/%3E%3Ccircle cx='32' cy='48' r='5' fill='%233FD3A8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -106,6 +106,9 @@ footer a{color:var(--ink-on-deep)}
 /* keep the longer menu-bar CTA on one line on phones */
 @media (max-width:480px){.nav .btn{font-size:12.5px;padding:10px 14px;white-space:nowrap}}
 @media (max-width:360px){.nav .wordmark{font-size:24px}.nav .btn{font-size:11.5px;padding:10px 12px}}
+article ol.num{margin:12px 0;padding-left:22px;display:grid;gap:10px}
+article ol.num li{padding-left:4px}
+article ol.num li::before{content:none}
 </style>
 </head>
 <body>
@@ -118,33 +121,27 @@ footer a{color:var(--ink-on-deep)}
     <a class="btn" href="index.html#signup">Get Divide the day it launches</a>
   </nav>
   <div class="intro">
-    <span class="kicker">Divide</span>
-    <h1>Privacy Policy</h1>
-    <p>Divide is a browser extension that suggests which of your credit cards to use at an online checkout. This policy explains what the extension collects, what it does not, and what you can do about it. It also covers this website, dividepay.ai.</p>
-    <p>If anything here is unclear, email <a href="mailto:privacy@dividepay.ai" style="color:var(--accent)">privacy@dividepay.ai</a> and a person will answer.</p>
-    <div class="dates"><span>Last updated <b>November 9, 2026</b></span></div>
+    <span class="kicker">Privacy policy</span>
+    <h1>Divide Privacy Policy</h1>
+    <p>Divide tells you which of your credit cards to use at checkout. Your card details and credit limits never leave your device. Divide sends anonymous usage events about how its recommendations perform, and — only when you choose to send one — a copy of a checkout page when it reads the total wrongly.</p>
+    <div class="dates"><span>Last updated <b>November 28, 2026</b></span></div>
   </div>
 </header>
-
-<section class="summary" aria-labelledby="short-h">
-  <h2 id="short-h" class="sr-only">The short version</h2>
-  <div class="sum"><i aria-hidden="true"></i><b>No card numbers</b><span>Divide never sees your full card numbers, your CVV, or your bank login. There is no bank connection.</span></div>
-  <div class="sum"><i aria-hidden="true"></i><b>No payments</b><span>Divide does not process payments. You pay the merchant exactly as you normally would.</span></div>
-  <div class="sum"><i aria-hidden="true"></i><b>On your device</b><span>Your card details are stored on your own device, not on our servers.</span></div>
-  <div class="sum"><i aria-hidden="true"></i><b>Usage data</b><span>Divide sends usage data so we can tell whether it is working. It is on by default, you can turn it off in Settings, and it includes purchase amounts and the cards involved. That data is described in full below.</span></div>
-</section>
 
 <main id="main" class="layout" tabindex="-1">
   <nav class="toc" aria-label="On this page">
     <p>On this page</p>
     <ol>
-      <li><a href="#device">What stays on your device</a></li>
-      <li><a href="#sends">What Divide sends to us</a></li>
-      <li><a href="#where">Where that data goes</a></li>
-      <li><a href="#website">This website</a></li>
-      <li><a href="#keep">How long we keep things</a></li>
-      <li><a href="#choices">Your choices</a></li>
-      <li><a href="#rights">Depending on where you live</a></li>
+      <li><a href="#glance">At a glance</a></li>
+      <li><a href="#device">What never leaves your device</a></li>
+      <li><a href="#analytics">Usage analytics</a></li>
+      <li><a href="#reports">Error reports you choose to send</a></li>
+      <li><a href="#others">Who else handles your data</a></li>
+      <li><a href="#keep">How long we keep it</a></li>
+      <li><a href="#install-id">Your install ID and deletion requests</a></li>
+      <li><a href="#never">What Divide will never do</a></li>
+      <li><a href="#browser">What Divide can see in your browser</a></li>
+      <li><a href="#mailing">The mailing list on our website</a></li>
       <li><a href="#kids">Children</a></li>
       <li><a href="#changes">Changes to this policy</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -152,112 +149,137 @@ footer a{color:var(--ink-on-deep)}
   </nav>
 
   <article>
+    <section id="glance">
+      <h2><span class="n">01</span>At a glance</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>What</th><th>Does it leave your device?</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>Full card numbers</td><td>Never</td><td>Divide never asks for one, and never reads the payment fields on a checkout page.</td></tr>
+            <tr><td>Card nicknames, last four digits, network</td><td>Never</td><td>Stored by the extension on that device only.</td></tr>
+            <tr><td>Credit limits you enter</td><td>Never</td><td>Only the utilization percentage worked out from a limit is sent.</td></tr>
+            <tr><td>Exact purchase amount</td><td>Never</td><td>Sent as a range instead: under $25, $25-$50, $50-$100, $100-$250, $250-$500, or $500 and above.</td></tr>
+            <tr><td>Web addresses</td><td>Hostname only</td><td>Analytics carry the site's hostname, never paths, queries or fragments. A report you choose to send carries the full address.</td></tr>
+            <tr><td>Page content</td><td>Only in a report you send</td><td>Usage analytics never contain page HTML, forms or free text.</td></tr>
+            <tr><td>Which card was recommended, and which you chose</td><td>Yes, as internal IDs</td><td>Your nicknames for them are not sent.</td></tr>
+            <tr><td>Your email address</td><td>Only if you give it to us</td><td>Collected only through the mailing-list form on our website. The extension never asks for it.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Usage analytics are on by default and can be turned off in Settings. Error reports are separate and off until you send one: nothing is captured unless you press <b>Send report</b>.</p>
+    </section>
+
     <section id="device">
-      <h2><span class="n">01</span>What stays on your device</h2>
-      <p>When you add a card in Settings, Divide stores the following in your browser&rsquo;s local storage:</p>
-      <ul>
-        <li>A nickname you choose</li>
-        <li>The last four digits, if you enter them</li>
-        <li>The card network (Visa, Mastercard, Amex, Discover)</li>
-        <li>The credit limit you enter</li>
-        <li>The utilization percentage you enter</li>
-        <li>The reward rates you enter or accept from a template</li>
-        <li>Whether the card has a foreign transaction fee</li>
-      </ul>
-      <p>Your credit limit, your last four digits, and the card network stay on your device; they are not sent anywhere. Your nickname, reward rates, and utilization are included in usage events (see below). If you uninstall Divide, the local copy goes with it.</p>
-      <p>Your preferences (your optimization focus, split threshold, any goal you set and its end date, and your analytics and developer-mode settings) are stored the same way.</p>
+      <h2><span class="n">02</span>What never leaves your device</h2>
+      <p>Your wallet lives in your browser. The card nicknames you choose, the last four digits you enter, and the card network are stored by the extension on that device and are never transmitted.</p>
+      <p>The credit limit you enter is never transmitted either. The reward rates you set, and the utilization percentage worked out from your limit, <b>are</b> sent with usage analytics, because they are what the recommendation is calculated from. One consequence is worth stating plainly: a credit limit can be estimated from a utilization percentage and a purchase range together. We send the range rather than the exact amount in order to keep that estimate coarse, but we are not going to claim it is impossible.</p>
+      <p>Divide does not fill in payment forms, and does not read the values in a merchant's payment fields for any purpose. The detection engine reads price and order-summary text in order to work out the total you are about to pay. It does not read what you type.</p>
+      <p><b>Erase local data</b> in Settings clears the wallet, your preferences, the local event history, the identifiers described below, and anything queued to be sent. It is a local action, so it does not by itself ask us to delete data we have already received. See <b>Your install ID and deletion requests</b> below for that.</p>
     </section>
 
-    <section id="sends">
-      <h2><span class="n">02</span>What Divide sends to us</h2>
-      <p>Divide sends usage events so we can tell whether recommendations are working and where detection fails. These events are not linked to your name, your email, or any account. Each installation gets random identifiers instead: a random ID from Firebase&rsquo;s anonymous sign-in, and a random Google Analytics client ID.</p>
-      <p>Events are sent when you open the Divide panel, change the category, type or confirm an amount, choose a different card than the one recommended, apply a recommendation, and when Divide&rsquo;s checkout reminder is shown, clicked, or dismissed.</p>
-      <h3>An event may include</h3>
-      <ul>
-        <li>When it happened, and a random ID for the event</li>
-        <li>The merchant&rsquo;s domain (for example <code>amazon.com</code>), not the full page address</li>
-        <li>The detected purchase category, what Divide guessed, and whether you changed it</li>
-        <li>The exact purchase amount, a rough range for it, whether it was detected or typed by you, and how confident detection was</li>
-        <li>The nickname of the card Divide recommended and of the card you chose</li>
-        <li>For those cards: a random card ID Divide created, the reward rate, the utilization percentage you entered, the utilization after this purchase, and Divide&rsquo;s score</li>
-        <li>Whether you followed the recommendation, and the score difference if you didn&rsquo;t</li>
-        <li>Whether a split was suggested, the amount proposed for each card, and whether the store supports two cards or a gift-card route</li>
-        <li>Whether a card would go over its limit, and how stretched your cards are overall</li>
-        <li>How many cards you have saved, your optimization focus setting, and which goal is active, if any</li>
-        <li>The extension version, your install type, and whether developer mode is on</li>
-        <li>The random identifiers for your installation described above</li>
-      </ul>
-      <h3>An event never includes</h3>
-      <ul>
-        <li>Card numbers or CVV</li>
-        <li>The last four digits of your cards</li>
-        <li>Your name, email address, or postal address</li>
-        <li>Bank or merchant login details</li>
-        <li>The content of the page you are viewing</li>
-        <li>The full page address</li>
-      </ul>
+    <section id="analytics">
+      <h2><span class="n">03</span>Usage analytics</h2>
+      <p>Analytics are enabled by default and can be switched off in Settings. Turning them off stops collection and sending, cancels requests already in flight, and clears anything queued but not yet sent.</p>
+      <p>Divide records ten kinds of event: a recommendation prompt shown, clicked or dismissed; the side panel opened; a category changed; an amount set by hand; a total confirmed; a card chosen other than the one recommended; the apply action used; and a checkout page detected.</p>
+      <p>An event can carry the site's hostname, the purchase amount as a range, the spending category and whether you corrected our guess, the reward rates and utilization percentages derived from your own wallet entries, the scores the engine produced, internal identifiers for the cards recommended and chosen, whether you followed the recommendation, your extension version, and how the extension was installed.</p>
+      <p>Some fields describe the state of your wallet rather than the purchase: how many cards you hold, whether every card you own is close to its limit, which stress band your wallet falls into, and whether you have a credit-protection goal switched on. Together with a hostname and a date, those say something about your financial position, so we would rather name them here than file them under "preferences".</p>
+      <p>Events never carry the exact amount, your card nicknames, split amounts, card numbers, page content, form values, or any part of a web address beyond the hostname. A boundary check rejects any field that is not on the approved list and redacts anything shaped like a card number.</p>
+      <p>The checkout-detected event records the hostname of a checkout page where a confident US-dollar total was found, and whether Divide has a detection rule for that merchant, normally at most once per site per day. It is sent even when you never open the panel, so that we can tell how often Divide is present but silent.</p>
+      <p>If Developer mode is switched on, that browser's events are labelled as internal so that they can be excluded from our usage figures. The label travels with the event; the exclusion happens when we query the data.</p>
     </section>
 
-    <section id="where">
-      <h2><span class="n">03</span>Where that data goes</h2>
-      <p>Usage events are sent to:</p>
+    <section id="reports">
+      <h2><span class="n">04</span>Error reports you choose to send</h2>
+      <p>Error reports are not analytics. They do not depend on the analytics setting, and nothing is sent unless you ask for it.</p>
+      <p>When you correct a total that Divide read wrongly, the panel asks once for that cart whether you want to help fix it. If you press <b>Send report</b>, Divide takes a copy of that page and sends it to us. If you press <b>Not now</b>, nothing is captured and nothing is sent.</p>
+      <h3>What a report contains</h3>
       <ul>
-        <li>Google Firebase Realtime Database, where they are stored. Access is restricted to Divide&rsquo;s team.</li>
-        <li>Google Analytics 4, which we use to summarise usage. Google Analytics receives the amount, domain, category, reward rates, utilization percentages, and scores, but not card nicknames or card IDs.</li>
+        <li>A copy of the page's content as HTML, including open shadow roots and frames served by the same site, because detection depends on them.</li>
+        <li>The full web address of the page, including query parameters, because our detection rules match on them.</li>
+        <li>The total Divide detected, the total you corrected, the currency, and how confident the detection was.</li>
+        <li>The page selector or merchant rule that produced the reading, so that we can see what matched.</li>
+        <li>The merchant hostname, the time the report was created, counts of page structures, whether the copy was shortened to fit, a report identifier, a format version, whether Developer mode was on, your extension version, and how the extension was installed.</li>
       </ul>
-      <p>Both are operated by Google, and Google&rsquo;s own privacy terms apply to data it processes on our behalf. We do not sell data to anyone, and we do not share it with advertisers, card issuers, or merchants.</p>
-      <div class="note">No merchant commission or card referral influences what Divide recommends. The recommendation is produced from the card details and preferences you entered and the checkout you&rsquo;re on (the store, amount, and category), and nothing else.</div>
+      <h3>What is removed before it is sent</h3>
+      <p>Scripts and script-like elements, event-handler attributes, <code>javascript:</code> links, the values in form fields (button labels are kept), which options were checked or selected, text you had typed into editable areas, and any run of digits shaped like a card number.</p>
+      <p>Frames served by another site, which is where card-entry fields normally live, cannot be read by the extension at all.</p>
+      <h3>What is not removed</h3>
+      <p><b>Text on the page is not stripped.</b> On a checkout page that can include your name, your email address, your shipping address, and the contents of your order.</p>
+      <p>It is broader than what you can see. A report also keeps text inside elements that were hidden at the time, the values of HTML attributes — which can include data attributes, tooltip and accessibility labels, and links carrying session tokens — the page's stylesheets, the labels of any selected dropdown options, and the full contents of open shadow roots and frames served by the same site.</p>
+      <p>The consent prompt tells you a report can contain your name, email, shipping address and order details before anything is sent. That is why reports are opt-in for each individual cart rather than a setting you switch on once.</p>
+      <p>If you would rather not share that, press <b>Not now</b>. Divide works the same either way.</p>
+      <h3>Where a report goes</h3>
+      <p>A report is written directly to our database under your browser's anonymous identifier. It is never written to extension storage and never added to the analytics queue. Our database rules allow only the creation of a new report under your own identifier: no client, including yours, can read, list, change or delete a report's contents afterwards.</p>
     </section>
 
-    <section id="website">
-      <h2><span class="n">04</span>This website</h2>
-      <ul>
-        <li><b>Launch-update signups:</b> if you sign up on dividepay.ai, we collect your email address and whether you want launch updates or already use Divide. Klaviyo stores the list and sends the emails. Unsubscribe with the link in any email.</li>
-        <li><b>Hosting:</b> the site is hosted on GitHub Pages, which receives standard technical data like your IP address when your browser loads it.</li>
-        <li><b>Fonts:</b> the site loads fonts from Google Fonts, which receives your IP address and browser type.</li>
-        <li>The website uses no analytics or advertising cookies.</li>
-      </ul>
+    <section id="others">
+      <h2><span class="n">05</span>Who else handles your data</h2>
+      <p><b>Google Firebase</b> hosts the database that receives usage events and error reports, and issues the anonymous identifier your data is filed under.</p>
+      <p><b>Google Analytics</b> receives the same usage events through Google's Measurement Protocol. Error reports are not sent to Google Analytics.</p>
+      <p>Both services are Google's, so every request your browser makes to them reveals your IP address, from which Google derives an approximate location. The data we store does not include your IP address, and location plays no part in any recommendation, but Google's own handling of it is governed by Google's terms rather than this policy.</p>
+      <p>Setting up that connection also creates an anonymous account for your browser with Google's identity service. In the current version it carries no name, email or password — only the identifier described below.</p>
+      <p><b>Diagnosis.</b> When we investigate an error report, the page copy may be read by a person working on Divide, and may be given to an AI coding assistant to help work out why detection failed. Any visible personal details the page copy contains may therefore be processed by that third-party service for that purpose.</p>
+      <p>We do not sell your data. We do not share it with advertisers, data brokers, card issuers or merchants.</p>
     </section>
 
     <section id="keep">
-      <h2><span class="n">05</span>How long we keep things</h2>
-      <p>Usage events are kept until they are deleted. There is no scheduled purge yet. When we add one, we will update this page.</p>
-      <p>Before they&rsquo;re delivered, queued events wait on your device (at most 1,000 events or 5 MB) and are removed from your device once delivered.</p>
-      <p>Signup emails are kept until you unsubscribe.</p>
+      <h2><span class="n">06</span>How long we keep it</h2>
+      <p><b>Usage events</b> are held in our Firebase database and in Google Analytics, which applies its own retention period to our property. You can ask us to delete your events at any time.</p>
+      <p><b>Error reports</b> are governed by two limits:</p>
+      <ol class="num">
+        <li>A report is removed from the database when we process it. Processing copies it out, verifies the copy, and then deletes the record held in the database.</li>
+        <li>The working copy kept while the problem is diagnosed is deleted within 30 days of processing.</li>
+      </ol>
+      <p>Until a report is processed it stays in the database. Processing is something we do by hand, so we are not going to promise a deadline we have no way to enforce. What we will say is that we review reports at least monthly, and that you can have yours deleted at any time by sending us your install ID — which removes it straight away, without waiting for processing.</p>
+      <p>Any test page we later build from a report is rebuilt from structure alone: labels, amounts and the markup hooks detection needs, with scripts, payment inputs and identifying parts of the web address removed. An automated check enforces this before such a test page can be added to our codebase.</p>
     </section>
 
-    <section id="choices">
-      <h2><span class="n">06</span>Your choices</h2>
-      <h3>Turn off analytics</h3>
-      <p>Divide&rsquo;s Settings page has a &ldquo;Share usage analytics&rdquo; switch. It is on by default. Turning it off stops collection and delivery and erases any queued events. Events that were already delivered are not recalled.</p>
-      <h3>Usage events and deletion</h3>
-      <p>Usage events aren&rsquo;t tied to your name or email, so we can&rsquo;t look up your events from an email request alone. Turning off analytics stops all future collection.</p>
-      <h3>Remove everything locally</h3>
-      <p>Settings has an &ldquo;Erase local data&rdquo; button that clears your cards, preferences, and queued events on this device. Uninstalling the extension does the same. Events already delivered are not affected.</p>
-      <h3>Export your data</h3>
-      <p>Settings has an &ldquo;Export JSON&rdquo; button that gives you your cards, preferences, and the recent event history stored on this device.</p>
+    <section id="install-id">
+      <h2><span class="n">07</span>Your install ID and deletion requests</h2>
+      <p>Settings shows an <b>install ID</b>. It is the anonymous identifier issued to that browser, and it is the key your usage events and any error reports are filed under.</p>
+      <p>Google Analytics receives that same identifier and also assigns two of its own: a random identifier for the browser, and a session identifier. Those are Google's and are not the install ID.</p>
+      <p>In the current version of Divide that identifier is not linked to a name, an email address or any account, and nothing in the extension asks you for one, so we have no way to connect it to you unless you tell us it is yours. If a future version adds accounts, this policy will be updated before that version is released.</p>
+      <p>To have your data deleted, send us your install ID and ask. We will delete the usage events filed under it, delete any error reports filed under it, and submit a deletion request for that identifier to Google Analytics.</p>
+      <p>One thing worth knowing: the ID appears only once your browser has sent something for the first time, and it changes if you use <b>Erase local data</b>. If you want a deletion request fulfilled, send us the ID before erasing, or make a note of it first.</p>
     </section>
 
-    <section id="rights">
-      <h2><span class="n">07</span>Depending on where you live</h2>
-      <p>If you are in the European Economic Area or the United Kingdom, you have rights to access, correct, delete, and object to the processing of your personal data. If you are in California, you have rights under the CCPA, including the right to know what is collected and to request deletion. We do not sell personal information as that term is defined under the CCPA.</p>
-      <p>To exercise any of these, email <a href="mailto:privacy@dividepay.ai">privacy@dividepay.ai</a>. For your signup email, we can find, correct, or delete your record. For usage events, see &ldquo;Usage events and deletion&rdquo; above.</p>
+    <section id="never">
+      <h2><span class="n">08</span>What Divide will never do</h2>
+      <p><b>We are never paid for which card we recommend.</b> No card issuer, network or merchant pays us to rank a card higher, and no commercial relationship influences what you are shown. The recommendation is worked out from the reward rates and the credit limits you entered yourself, and nothing else.</p>
+      <p><b>We will never sell your data</b>, including in aggregated or anonymized form.</p>
+      <p><b>We will never ask for a card number</b>, fill in a payment field, or read what you type into one.</p>
+      <p><b>We will never recommend a card you have not told us about.</b> Divide ranks only the cards in the wallet you built.</p>
+    </section>
+
+    <section id="browser">
+      <h2><span class="n">09</span>What Divide can see in your browser</h2>
+      <p>Divide asks Chrome for access to all websites, and Chrome tells you so when you install it. That is because a checkout page can be on any site, and the extension cannot know in advance which shops you use. Its content script runs on the pages you visit so that it can recognise when one is a cart or a checkout.</p>
+      <p>What it does with that reach is narrow. It looks for price and order-summary text in order to work out your total, and what it reports is a hostname rather than a page address. It does not log the pages you browse, it sends no page content from ordinary browsing, and it cannot read frames served by another site — which is where card-entry fields normally live.</p>
+      <p>The extension also keeps, on your device only, a list of the checkout hostnames it has already counted that day, so that it does not count the same shop twice. That list is capped, cleared daily, and never transmitted.</p>
+    </section>
+
+    <section id="mailing">
+      <h2><span class="n">10</span>The mailing list on our website</h2>
+      <p>The form on dividepay.ai asks for your email address and for which of two descriptions fits you: waiting for launch, or already using Divide. Giving it is optional, and the extension works whether you do or not.</p>
+      <p>We use your address for what the form says and nothing else — one email when Divide opens to everyone, plus occasional product updates. We do not sell the list, rent it, or share it with anyone beyond the service that sends the mail. Every email carries a one-click unsubscribe.</p>
+      <p>The description you pick only tells us which updates are worth sending you. It says which group you have put yourself in, not which copy of the extension is yours: the mailing list and the extension's install ID are held separately and share no identifier, so we cannot match a subscriber to their usage data.</p>
+      <p>Your address is stored by <b>Klaviyo</b>, who send the mail on our behalf. We keep it until you unsubscribe. Unsubscribing removes you from the list; if you would rather we deleted your address altogether, ask at the contact address below.</p>
     </section>
 
     <section id="kids">
-      <h2><span class="n">08</span>Children</h2>
-      <p>Divide is not directed at children under 13 and we do not knowingly collect information from them.</p>
+      <h2><span class="n">11</span>Children</h2>
+      <p>Divide is not directed at children, and we do not knowingly collect data from anyone under 13. If you believe a child has used Divide and sent us data, contact us with the install ID and we will delete it.</p>
     </section>
 
     <section id="changes">
-      <h2><span class="n">09</span>Changes to this policy</h2>
-      <p>If we change what Divide collects, we will update this page and change the date at the top. Where the change is significant, we will ask for your consent inside the extension before it takes effect, as the Chrome Web Store requires.</p>
+      <h2><span class="n">12</span>Changes to this policy</h2>
+      <p>If we change what Divide collects, we will update this policy and change the date at the top of it before the new version is released. A material change to what leaves your device will also be shown in the extension itself.</p>
     </section>
 
     <section id="contact">
-      <h2><span class="n">10</span>Contact</h2>
-      <p><a href="mailto:privacy@dividepay.ai">privacy@dividepay.ai</a></p>
-      <p>Divide, operated by Kimani Tate<br>United States</p>
+      <h2><span class="n">13</span>Contact</h2>
+      <p>Questions, deletion requests and anything else about this policy: <b><a href="mailto:privacy@dividepay.ai">privacy@dividepay.ai</a></b></p>
+      <p>Divide is operated by <b>Kimani Tate</b>.</p>
     </section>
   </article>
 </main>
