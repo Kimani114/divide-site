@@ -230,14 +230,14 @@ section{position:relative}
 .hand img{width:100%;height:auto}
 
 /* ---------- advice (800) ---------- */
-.advice{height:calc(800*var(--u));padding-top:calc(85*var(--u));text-align:center}
+.advice{min-height:calc(800*var(--u));padding:calc(85*var(--u)) 0 calc(68*var(--u));text-align:center}
 .advice .lead{margin:calc(15*var(--u)) auto 0;max-width:calc(1207*var(--u))}
 .facts{display:grid;grid-template-columns:repeat(4,calc(285*var(--u)));justify-content:space-between;margin-top:calc(47*var(--u));text-align:left}
-.fact{height:calc(331*var(--u))}
-.fact .body{padding:calc(46*var(--u)) calc(22*var(--u)) calc(46*var(--u))}
+.fact{min-height:calc(331*var(--u))}
+.fact .body{padding:calc(46*var(--u)) calc(22*var(--u)) calc(34*var(--u))}
 .fact h3{min-height:calc(114*var(--u))}
-.fact p{margin-top:calc(34*var(--u))}
-.plink{display:flex;justify-content:flex-end;margin-top:calc(73*var(--u))}
+.fact p{margin-top:calc(20*var(--u));font-size:min(calc(18*var(--u)),max(15px,1.25vw))}
+.plink{display:flex;justify-content:flex-end;margin-top:calc(48*var(--u))}
 .plink a{color:var(--teal);font:700 min(calc(20*var(--u)),max(16px,1.39vw))/calc(27*var(--u)) "Open Sans",sans-serif;text-decoration:underline;text-underline-offset:calc(4*var(--u));text-decoration-thickness:calc(2*var(--u))}
 .plink a:hover{color:var(--teal-hi)}
 
@@ -350,10 +350,10 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   .two-box ul{gap:14px}
   .two-box li{line-height:1.35}
   .hand{position:relative;width:min(560px,92%);margin:24px 0 0 auto}
-  .advice{height:auto;padding:80px 0 64px}
+  .advice{min-height:0;padding:80px 0 64px}
   .advice .lead{max-width:44em}
   .facts{grid-template-columns:1fr 1fr;gap:56px 20px;margin-top:60px}
-  .fact{height:auto}
+  .fact{min-height:0}
   .fact .body{padding:52px 20px 28px}
   .fact h3{min-height:0}
   .fact p{margin-top:10px}
@@ -469,7 +469,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     <div class="wrap">
       <h2 class="display rv" id="how-h">Smarter payments in a snap.</h2>
       <ol class="steps">
-        <li class="tabcard step rv"><div class="bump" aria-hidden="true"><i>1</i></div><div class="body"><h3>spots your checkout</h3><p>Divide notices when you land on a checkout page, on any store, and opens on its own.</p><div class="shot"><img src="assets/v2/step1.webp" alt="A laptop showing a checkout page" width="355" height="222" loading="lazy"></div></div></li>
+        <li class="tabcard step rv"><div class="bump" aria-hidden="true"><i>1</i></div><div class="body"><h3>spots your checkout</h3><p>Divide spots checkout pages on the stores it supports and shows you a prompt. Anywhere else, open it yourself in one click.</p><div class="shot"><img src="assets/v2/step1.webp" alt="A laptop showing a checkout page" width="355" height="222" loading="lazy"></div></div></li>
         <li class="tabcard step rv d1"><div class="bump" aria-hidden="true"><i>2</i></div><div class="body"><h3>scores your cards</h3><p>Each card gets a score for this exact purchase from the rewards it earns and your available limit.</p><div class="shot"><img src="assets/v2/step2.webp" alt="A hand holding several credit cards, each marked with a rating" width="355" height="222" loading="lazy"></div></div></li>
         <li class="tabcard step rv d2"><div class="bump" aria-hidden="true"><i>3</i></div><div class="body"><h3>tells you why</h3><p>One card, one clear reason in plain English. You stay in charge and pay the way you always do.</p><div class="shot"><img src="assets/v2/step3.webp" alt="A chalkboard sketch explaining how a credit card works" width="355" height="222" loading="lazy"></div></div></li>
       </ol>
@@ -550,9 +550,9 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <p class="lead rv d1">Divide gives advice and nothing else. It works for you, not for a bank or a store. And your money never moves through us, so you have one less thing to worry about.</p>
       <div class="facts">
         <div class="tabcard fact rv"><div class="bump" aria-hidden="true"><i><img src="assets/v2/icon-pay.svg" alt=""></i></div><div class="body"><h3>Divide never touches payments</h3><p>You pay the way you always do. Divide only suggests.</p></div></div>
-        <div class="tabcard fact rv d1"><div class="bump" aria-hidden="true"><i><img src="assets/v2/icon-card.svg" alt=""></i></div><div class="body"><h3>No full card numbers are stored</h3><p>Read-only. Divide never stores your full card number.</p></div></div>
+        <div class="tabcard fact rv d1"><div class="bump" aria-hidden="true"><i><img src="assets/v2/icon-card.svg" alt=""></i></div><div class="body"><h3>No full card numbers are stored</h3><p>You type in a nickname and the last four digits. Divide never sees or stores a full card number.</p></div></div>
         <div class="tabcard fact rv d2"><div class="bump" aria-hidden="true"><i><img src="assets/v2/icon-hand.svg" alt=""></i></div><div class="body"><h3>Card info is only added by hand</h3><p>Just the info you provide. No bank login, ever.</p></div></div>
-        <div class="tabcard fact rv d3"><div class="bump" aria-hidden="true"><i><img src="assets/v2/icon-trash.svg" alt=""></i></div><div class="body"><h3>Yours to delete when you choose</h3><p>On your device, never sold, removable anytime in Settings.</p></div></div>
+        <div class="tabcard fact rv d3"><div class="bump" aria-hidden="true"><i><img src="assets/v2/icon-trash.svg" alt=""></i></div><div class="body"><h3>Yours to delete when you choose</h3><p>Your cards and limits never leave your device. Anonymous usage data helps improve recommendations, and nothing is ever sold. Turn it off or erase your local data in Settings anytime.</p></div></div>
       </div>
       <p class="plink"><a href="privacy.html">Read the full privacy policy &gt;&gt;</a></p>
     </div>
@@ -563,9 +563,9 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <h2 class="display rv" id="faq-h">Good questions, straight answers.</h2>
       <div class="qa rv d1">
         <details open><summary>Is Divide free?</summary><div class="ans"><p>Yes. Divide is free to use.</p></div></details>
-        <details><summary>Do I have to link my bank?</summary><div class="ans"><p>No. Divide never connects to your bank. You add each card by hand with just the issuer, last four digits, limit, and balance.</p></div></details>
-        <details><summary>Does Divide see my card number?</summary><div class="ans"><p>Divide is read-only and never stores full card numbers. It never processes a payment. It only tells you which card to use.</p></div></details>
-        <details><summary>How are scores calculated?</summary><div class="ans"><p>Every card gets a score for the purchase in front of you. Two things decide it: the reward rate you&rsquo;ve saved for this kind of purchase, and how much of that card&rsquo;s limit you&rsquo;d be using after you pay. Which matters more is up to you. The focus setting in Settings shifts the weight between them, and a goal you set can shift it for you until the goal&rsquo;s end date.</p><p>A card without enough room for the purchase is scored down so far it can&rsquo;t be recommended on its own, though it can still take part of a split. Cards with a foreign transaction fee are scored down when you shop on a site outside the US, and if you&rsquo;ve set a utilization target, cards that would go over it are scored down too. The highest score wins, and the reason is shown next to it.</p></div></details>
+        <details><summary>Do I have to link my bank?</summary><div class="ans"><p>No. You add each card yourself: issuer, last four digits, your limit and roughly how much of it you&rsquo;re using.</p></div></details>
+        <details><summary>Does Divide see my card number?</summary><div class="ans"><p>No. The most Divide ever has of your card is a nickname and the last four digits. It never sees the full number, never processes a payment, and only ever recommends.</p></div></details>
+        <details><summary>How are scores calculated?</summary><div class="ans"><p>Based on the reward rate for that purchase type and how much of the card&rsquo;s limit it would use. Cards without room are scored down, and a utilization goal you set weights things further. You can shift the balance between rewards and credit health in Settings. The highest score wins, and the reason is shown.</p></div></details>
         <details><summary>Which cards does it know?</summary><div class="ans"><p>Popular US rewards cards from Chase, American Express, Citi, Capital One, and more, with reward rates checked against each issuer&rsquo;s own pages. New cards are added all the time.</p></div></details>
         <details><summary>When does it launch, and where?</summary><div class="ans"><p>Divide is in beta now on Chrome. Join the list below and you&rsquo;ll hear the moment it opens to everyone.</p></div></details>
       </div>
