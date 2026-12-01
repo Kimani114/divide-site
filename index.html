@@ -308,13 +308,6 @@ footer{background:var(--green-deep);color:var(--white)}
 @keyframes bob{50%{translate:0 calc(-8*var(--u));rotate:-1deg}}
 body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
 
-/* desktop: when you stop scrolling near a section's edge, settle on it so it shows in full */
-@media (min-width:1081px) and (min-height:560px){
-  html{scroll-snap-type:y proximity}
-  .think,.steps-sec,.two,.advice,.faq,.signup{scroll-snap-align:start}
-  /* checkout settles on the cards + phone, not the heading, so the phone is fully in view */
-  .co-grid{scroll-snap-align:start;scroll-margin-top:calc(var(--nav-h) + 12px)}
-}
 
 /* ---------- tablet ---------- */
 @media (max-width:1080px){
