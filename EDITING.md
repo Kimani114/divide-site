@@ -51,6 +51,10 @@ The file runs top to bottom in this order: **colors and styles**, then **page co
 | Signup ending | `and Conquer` |
 | Footer | `<footer>` |
 
+### Sizes
+
+Sizes in the styles are Steph's Figma pixel values, written like `calc(64*var(--u))` (64 = the size in Figma). On a large screen `--u` is exactly 1px, so the page matches the Figma 1:1. On smaller laptops it shrinks everything evenly so each section fits on one screen. To change a size, change the Figma number and leave the rest. The phone and tablet layouts are at the bottom of the styles, under `@media (max-width:1080px)` and `@media (max-width:760px)`, in normal `px`.
+
 ### Colors
 
 Change a color once at the top and it updates everywhere it's used.
