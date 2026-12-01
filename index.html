@@ -84,21 +84,22 @@ section{position:relative}
 
 /* ---------- hero (604) ---------- */
 .dots{background:var(--green) url("assets/v2/bg-dots.webp") center/cover no-repeat}
-.hero{height:calc(604*var(--u));padding-top:calc(183*var(--u));z-index:2;overflow-x:clip}
+.hero{height:calc(604*var(--u));padding-top:calc(183*var(--u));overflow-x:clip}
 .hero .wrap{position:relative;height:100%}
 .hero h1{position:relative;z-index:2;white-space:nowrap}
 .hero .lead{margin-top:calc(34*var(--u));max-width:calc(488*var(--u));position:relative;z-index:2}
 .hero .pill{position:absolute;left:0;top:calc(265*var(--u));z-index:2;width:calc(183*var(--u));padding:0}
-.pig{position:absolute;left:calc(488*var(--u));top:calc(102*var(--u));width:calc(871*var(--u));z-index:1;pointer-events:none}
+.pig{position:absolute;left:calc(488*var(--u));top:calc(102*var(--u));width:calc(871*var(--u));z-index:2;pointer-events:none}
 .pig img{width:100%;height:auto}
 
 /* ---------- thinker (905) ---------- */
-.think{background:var(--mint);height:calc(905*var(--u));overflow:hidden;z-index:1}
+.think{background:var(--mint);height:calc(905*var(--u));overflow-x:clip}
 .think .wrap{height:100%;display:flex;justify-content:flex-end;align-items:flex-end;padding-bottom:calc(59*var(--u))}
-.thinker{position:absolute;left:calc(50% - calc(760*var(--u)));bottom:0;width:calc(894*var(--u));aspect-ratio:894/905}
+.thinker{position:absolute;z-index:3;left:calc(50% - calc(760*var(--u)));bottom:0;width:calc(894*var(--u));aspect-ratio:894/905}
 .thinker .woman{position:absolute;left:0;bottom:0;width:100%;height:auto}
 .bubble{position:absolute;margin:0}
-.bubble svg{width:100%;height:auto;overflow:visible}
+.bubble{z-index:3}
+.bubble img{width:100%;height:auto}
 .b1{left:12.86%;top:1.33%;width:33.78%}
 .b2{left:49.44%;top:-2.1%;width:38.81%}
 .b3{left:70.69%;top:15.69%;width:33.78%}
@@ -299,9 +300,9 @@ footer{background:var(--green-deep);color:var(--white)}
 .bubble{opacity:0;transform:scale(.7) translateY(calc(14*var(--u)));transform-origin:20% 90%;transition:opacity .7s var(--ease),transform .7s cubic-bezier(.3,1.5,.5,1)}
 .thinker.in .bubble{opacity:1;transform:none}
 .thinker.in .b1{transition-delay:.15s}.thinker.in .b2{transition-delay:.45s}.thinker.in .b3{transition-delay:.75s}
-.thinker.in .bubble svg{animation:drift 7s ease-in-out infinite}
-.thinker.in .b2 svg{animation-delay:-2.3s}
-.thinker.in .b3 svg{animation-delay:-4.6s}
+.thinker.in .bubble img{animation:drift 7s ease-in-out infinite}
+.thinker.in .b2 img{animation-delay:-2.3s}
+.thinker.in .b3 img{animation-delay:-4.6s}
 @keyframes drift{50%{translate:0 calc(-6*var(--u))}}
 .pig img{animation:bob 8s ease-in-out infinite}
 @keyframes bob{50%{translate:0 calc(-8*var(--u));rotate:-1deg}}
@@ -460,9 +461,9 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     <div class="wrap">
       <div class="thinker" id="thinker">
         <img class="woman" src="assets/v2/woman.webp" alt="A woman thinking at checkout" width="894" height="667" loading="lazy">
-        <p class="bubble b1"><svg viewBox="0 0 302 306" role="img" aria-label="Which card gives me double dining rewards?"><image href="assets/v2/bubble-c.svg" width="302" height="306"/><text text-anchor="middle" fill="#1f6b57" font-family="Open Sans, sans-serif" font-weight="800" font-size="28"><tspan x="151.5" y="78.3">Which card</tspan><tspan x="151.5" y="107.3">gives me</tspan><tspan x="151.5" y="136.3">double dining</tspan><tspan x="151.5" y="165.3">rewards?</tspan></text></svg></p>
-        <p class="bubble b2"><svg viewBox="0 0 347 258" role="img" aria-label="Am I too close to my spending limit here?"><image href="assets/v2/bubble-b.svg" width="347" height="258"/><text text-anchor="middle" fill="#1f6b57" font-family="Open Sans, sans-serif" font-weight="800" font-size="28"><tspan x="173.5" y="71.3">Am I too close</tspan><tspan x="173.5" y="100.3">to my spending</tspan><tspan x="173.5" y="129.3">limit here?</tspan></text></svg></p>
-        <p class="bubble b3"><svg viewBox="0 0 302 302" role="img" aria-label="Which card gives the best frequent flyer miles?"><image href="assets/v2/bubble-a.svg" width="302" height="302"/><text text-anchor="middle" fill="#1f6b57" font-family="Open Sans, sans-serif" font-weight="800" font-size="28"><tspan x="151" y="89.3">Which card</tspan><tspan x="151" y="118.3">gives the best</tspan><tspan x="151" y="147.3">frequent flyer</tspan><tspan x="151" y="176.3">miles?</tspan></text></svg></p>
+        <p class="bubble b1"><img src="assets/v2/bubble-dining.svg" width="302" height="306" alt="Which card gives me double dining rewards?"></p>
+        <p class="bubble b2"><img src="assets/v2/bubble-limit.svg" width="347" height="258" alt="Am I too close to my spending limit here?"></p>
+        <p class="bubble b3"><img src="assets/v2/bubble-miles.svg" width="302" height="302" alt="Which card gives the best frequent flyer miles?"></p>
       </div>
       <div class="think-copy">
         <h2 class="display rv" id="think-h">Pay with the right card every time.</h2>

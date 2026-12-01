@@ -74,13 +74,9 @@ The dotted and blurry-light backgrounds (`bg-dots.webp`, `bg-bokeh.webp`) have t
 
 ### Thought bubbles
 
-Each bubble question is split into lines by hand, one `<tspan>` per line, so the words fit the cloud:
+Each bubble is one image with the words already drawn in, so the words show the same on every phone, browser and screenshot tool: `assets/v2/bubble-dining.svg`, `bubble-limit.svg` and `bubble-miles.svg`. They were exported from Steph's Figma with the text outlined.
 
-```html
-<tspan x="151.5" y="78.3">Which card</tspan><tspan x="151.5" y="107.3">gives me</tspan>...
-```
-
-To reword one, change the words inside each `<tspan>` and keep every line about as short as the current ones. Also update the matching `aria-label="..."` a few characters earlier, so screen readers read the new question.
+To change a question, edit the text in Figma, then export the cloud and its text together as one SVG (with **Outline text** turned on) and upload it with the same file name. Also update the matching `alt="..."` text in `index.html` (search `class="bubble`), so screen readers read the new question.
 
 ## 4. Swapping images
 
@@ -95,7 +91,8 @@ Upload a new file **with the exact same name** into `assets/v2/` (**Add file →
 | `hand-cards.webp` | 1420 x 1186 | Hand holding two cards (transparent background) |
 | `bg-dots.webp`, `bg-bokeh.webp` | about 1440 wide | Section backgrounds |
 | `logo.svg`, `logo-big.svg` | vector | Divide logo |
-| `bubble-a/b/c.svg`, `icon-*.svg` | vector | Cloud shapes and privacy icons |
+| `bubble-dining.svg`, `bubble-limit.svg`, `bubble-miles.svg` | vector | Thought bubbles, words included |
+| `icon-*.svg` | vector | Privacy card icons |
 
 Images are exported at **2x** the size they appear on screen, so they stay sharp on phones and Retina screens. Export as **WebP** if you can (PNG works too, but keep the same file name and update the name in `index.html` if the extension changes).
 
