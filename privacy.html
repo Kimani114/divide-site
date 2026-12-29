@@ -225,12 +225,12 @@ article ol.num li::before{content:none}
     <section id="keep">
       <h2><span class="n">06</span>How long we keep it</h2>
       <p><b>Usage events</b> are held in our Firebase database and in Google Analytics, which applies its own retention period to our property. You can ask us to delete your events at any time.</p>
-      <p><b>Error reports</b> are governed by two limits:</p>
+      <p><b>Error reports</b> are reviewed by hand, with no fixed schedule. Two limits apply:</p>
       <ol class="num">
-        <li>A report is removed from the database when we process it. Processing copies it out, verifies the copy, and then deletes the record held in the database.</li>
-        <li>The working copy kept while the problem is diagnosed is deleted within 30 days of processing.</li>
+        <li>A report stays in the database until we process it. If we have not got to it after 21 days, a daily automated check deletes it.</li>
+        <li>When we process a report, we copy it out so we can work on the problem, check the copy, and remove the report from the database. We delete that working copy once more than 14 days have passed since the report was sent. We run that clean-up by hand, so a copy may occasionally sit a little past 14 days, but never beyond the 30 days we promise you when you send a report.</li>
       </ol>
-      <p>Until a report is processed it stays in the database. Processing is something we do by hand, so we are not going to promise a deadline we have no way to enforce. What we will say is that we review reports at least monthly, and that you can have yours deleted at any time by sending us your install ID — which removes it straight away, without waiting for processing.</p>
+      <p>If you would like your reports deleted sooner, send us your install ID and ask.</p>
       <p>Any test page we later build from a report is rebuilt from structure alone: labels, amounts and the markup hooks detection needs, with scripts, payment inputs and identifying parts of the web address removed. An automated check enforces this before such a test page can be added to our codebase.</p>
     </section>
 
