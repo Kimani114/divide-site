@@ -253,7 +253,7 @@ article ol.num li::before{content:none}
 
     <section id="browser">
       <h2><span class="n">09</span>What Divide can see in your browser</h2>
-      <p>Divide asks Chrome for access to all websites, and Chrome tells you so when you install it. That is because a checkout page can be on any site, and the extension cannot know in advance which shops you use. Its content script runs on the pages you visit so that it can recognise when one is a cart or a checkout.</p>
+      <p>Divide asks Chrome for access to a fixed list of online stores, named inside the extension and shown to you by Chrome when you install it. Its content script runs only on those stores, so that it can recognise when a page is a cart or a checkout. Everywhere else it does not run at all, and can see nothing.</p>
       <p>What it does with that reach is narrow. It looks for price and order-summary text in order to work out your total, and what it reports is a hostname rather than a page address. It does not log the pages you browse, it sends no page content from ordinary browsing, and it cannot read frames served by another site — which is where card-entry fields normally live.</p>
       <p>The extension also keeps, on your device only, a list of the checkout hostnames it has already counted that day, so that it does not count the same shop twice. That list is capped, cleared daily, and never transmitted.</p>
     </section>
