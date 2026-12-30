@@ -41,6 +41,9 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .top{background:var(--green) url("assets/v2/bg-dots.webp") center/cover no-repeat;color:var(--on-green);position:relative}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 40px 0 45px}
 .nav .logo img{display:block;height:46px;width:auto}
+.nav .nav-links{display:flex;align-items:center;gap:32px;margin:0 36px 0 auto}
+.nav .nav-links a{color:var(--white);font:600 15px/1 var(--f);text-decoration:none;white-space:nowrap;padding:10px 0;transition:color .2s var(--ease)}
+.nav .nav-links a:hover{color:var(--teal)}
 .intro{width:min(1080px,100% - 40px);margin:0 auto;padding:64px 0 76px}
 .kicker{display:inline-block;font:700 13px/1 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
 h1{font:800 clamp(38px,5vw,64px)/1.15 var(--f);letter-spacing:-.01em;margin:14px 0 0;max-width:16ch;color:var(--on-green)}
@@ -108,6 +111,7 @@ footer{background:var(--green-deep);color:var(--white)}
   .nav{padding:14px 16px 0}
   .nav .logo img{height:32px}
   .nav .pill{font-size:13px;padding:0 14px;height:34px}
+  .nav .nav-links{display:none}
   .intro{padding:44px 0 60px}
   .foot{flex-direction:column;align-items:flex-start;padding:36px 0}
 }
@@ -124,6 +128,7 @@ footer{background:var(--green-deep);color:var(--white)}
 <header class="top">
   <nav class="nav" aria-label="Main">
     <a class="logo" href="index.html" aria-label="Divide, home"><img src="assets/v2/logo.svg" alt="Divide" width="153" height="52"></a>
+    <nav class="nav-links" aria-label="Site"><a href="index.html">Home</a><a href="index.html#faq">FAQ</a></nav>
     <a class="pill" href="index.html#signup">get Divide the day it launches</a>
   </nav>
   <div class="intro">

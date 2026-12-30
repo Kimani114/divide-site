@@ -81,6 +81,10 @@ section{position:relative}
 .nav.solid .wrap{align-items:center}
 .nav.solid .logo img{height:calc(40*var(--u))}
 .nav.solid .pill{margin-top:0}
+.nav .nav-links{display:flex;align-items:center;gap:calc(32*var(--u));height:max(35px,calc(35*var(--u)));margin:calc(6*var(--u)) calc(36*var(--u)) 0 auto}
+.nav .nav-links a{color:var(--white);font:600 max(14px,calc(16*var(--u)))/1 "Open Sans",sans-serif;text-decoration:none;white-space:nowrap;transition:color .2s var(--ease)}
+.nav .nav-links a:hover{color:var(--teal)}
+.nav.solid .nav-links{margin-top:0}
 
 /* ---------- hero (604) ---------- */
 .dots{background:var(--green) url("assets/v2/bg-dots.webp") center/cover no-repeat}
@@ -320,6 +324,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   .nav .wrap{margin:0 24px;align-items:center}
   .nav .logo img,.nav.solid .logo img{height:40px}
   .nav .pill{margin:0;padding:0 18px;height:38px;font-size:15px}
+  .nav .nav-links{height:auto;margin:0 20px 0 auto;gap:24px}
+  .nav .nav-links a{padding:11px 0;font-size:14px}
   .nav.solid{padding:10px 0}
   .hero{height:auto;padding:130px 0 0}
   .hero h1{white-space:normal;max-width:12em}
@@ -391,6 +397,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   .nav .wrap{margin:0 16px}
   .nav .logo img,.nav.solid .logo img{height:30px}
   .nav .pill{height:34px;font-size:13px;padding:0 14px}
+  .nav .nav-links{display:none}
   .hero{padding-top:110px}
   .pig{width:96%;margin:8px -8% -70px auto}
   .think .wrap{padding-top:100px}
@@ -441,6 +448,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Divide, back to top"><img src="assets/v2/logo.svg" alt="Divide" width="153" height="52"></a>
+    <nav class="nav-links" aria-label="Main"><a href="#faq">FAQ</a><a href="privacy.html">Privacy policy</a></nav>
     <a class="pill" href="#signup">get Divide the day it launches</a>
   </div>
 </header>
