@@ -85,6 +85,9 @@ section{position:relative}
 .nav .nav-links a{color:var(--white);font:600 max(14px,calc(16*var(--u)))/1 "Open Sans",sans-serif;text-decoration:none;white-space:nowrap;transition:color .2s var(--ease)}
 .nav .nav-links a:hover{color:var(--teal)}
 .nav.solid .nav-links{margin-top:0}
+/* header test: see-through "glass" header, only with ?header=glass (remembered for the visit) */
+.glass .nav.solid{background:rgba(8,39,31,.25);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:0 1px 0 rgba(255,255,255,.14)}
+.glass .nav.solid.over-light{background:rgba(8,39,31,.72)}
 
 /* ---------- hero (604) ---------- */
 .dots{background:var(--green) url("assets/v2/bg-dots.webp") center/cover no-repeat}
@@ -441,6 +444,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   .rv,.bubble{opacity:1!important;transform:none!important}
 }
 </style>
+<script>(()=>{try{const q=new URLSearchParams(location.search).get('header');if(q)sessionStorage.setItem('divide-header',q);if(sessionStorage.getItem('divide-header')==='glass')document.documentElement.classList.add('glass')}catch(e){}})()</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -644,8 +648,29 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   /* nav turns solid after the first scroll */
   const nav = $('#nav');
   let solid = null;
-  const navState = () => { const s = scrollY > 40; if (s !== solid) { solid = s; nav.classList.toggle('solid', s); } };
-  addEventListener('scroll', navState, { passive: true }); navState();
+  /* glass test: look at what is actually behind the header (left, middle, right) and deepen the tint over anything light */
+  const lightBehind = el => {
+    for (let e = el; e && e !== document.documentElement; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (cs.backgroundImage.startsWith('url(')) return false;
+      const m = cs.backgroundColor.match(/[\d.]+/g);
+      if (m && (m[3] === undefined || +m[3] > .5)) return .2126 * m[0] + .7152 * m[1] + .0722 * m[2] > 150;
+    }
+    return true;
+  };
+  let tintQueued = false;
+  const tint = () => {
+    if (tintQueued || !document.documentElement.classList.contains('glass')) return;
+    tintQueued = true;
+    requestAnimationFrame(() => {
+      tintQueued = false;
+      const y = nav.offsetHeight / 2;
+      const light = [12, innerWidth / 2, innerWidth - 12].some(x => lightBehind(document.elementsFromPoint(x, y).find(e => !nav.contains(e))));
+      nav.classList.toggle('over-light', light);
+    });
+  };
+  const navState = () => { const s = scrollY > 40; if (s !== solid) { solid = s; nav.classList.toggle('solid', s); } tint(); };
+  addEventListener('scroll', navState, { passive: true }); addEventListener('resize', tint); navState();
 
   /* reveal on scroll */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
