@@ -42,12 +42,10 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .top{padding-top:70px}
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 40px 0 45px;transition:background .3s var(--ease),box-shadow .3s var(--ease),padding .3s var(--ease)}
 .nav .logo img{display:block;height:46px;width:auto;transition:height .3s var(--ease)}
-.nav.solid{background:rgba(23,102,84,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08),0 10px 30px -16px rgba(0,0,0,.5);padding:10px 40px 10px 45px}
+.nav.solid{background:rgba(8,39,31,.25);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:0 1px 0 rgba(255,255,255,.14);padding:10px 40px 10px 45px}
 .nav.solid .logo img{height:40px}
-/* header test: see-through "glass" header, only with ?header=glass (remembered for the visit) */
-.glass .nav.solid{background:rgba(8,39,31,.25);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:0 1px 0 rgba(255,255,255,.14)}
-.glass .nav.solid.over-light{background:rgba(8,39,31,.72)}
-
+/* see-through header: deeper tint over light areas so the links stay readable */
+.nav.solid.over-light{background:rgba(8,39,31,.72)}
 .nav .nav-links{display:flex;align-items:center;gap:32px;margin:0 36px 0 auto}
 .nav .nav-links a{color:var(--white);font:600 15px/1 var(--f);text-decoration:none;white-space:nowrap;padding:10px 0;transition:color .2s var(--ease)}
 .nav .nav-links a:hover{color:var(--teal)}
@@ -130,7 +128,6 @@ footer{background:var(--green-deep);color:var(--white)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
-<script>(()=>{try{const q=new URLSearchParams(location.search).get('header');if(q)sessionStorage.setItem('divide-header',q);if(sessionStorage.getItem('divide-header')==='glass')document.documentElement.classList.add('glass')}catch(e){}})()</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -339,7 +336,7 @@ footer{background:var(--green-deep);color:var(--white)}
 
   /* header stays at the top and turns solid after the first scroll, as on the homepage */
   const nav = document.getElementById('nav');
-  /* glass test: look at what is actually behind the header (left, middle, right) and deepen the tint over anything light */
+  /* see-through header: look at what is behind it (left, middle, right) and deepen the tint over anything light */
   const lightBehind = el => {
     for (let e = el; e && e !== document.documentElement; e = e.parentElement) {
       const cs = getComputedStyle(e);
@@ -351,7 +348,7 @@ footer{background:var(--green-deep);color:var(--white)}
   };
   let tintQueued = false;
   const tint = () => {
-    if (tintQueued || !document.documentElement.classList.contains('glass')) return;
+    if (tintQueued) return;
     tintQueued = true;
     requestAnimationFrame(() => {
       tintQueued = false;

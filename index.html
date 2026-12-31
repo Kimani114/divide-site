@@ -77,7 +77,7 @@ section{position:relative}
 .nav .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;width:auto;margin:0 calc(40*var(--u)) 0 calc(45*var(--u))}
 .nav .logo img{height:calc(52*var(--u));width:auto;transition:height .3s var(--ease)}
 .nav .pill{margin-top:calc(6*var(--u));padding:0 calc(16*var(--u))}
-.nav.solid{background:rgba(23,102,84,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08),0 10px 30px -16px rgba(0,0,0,.5);padding:calc(10*var(--u)) 0}
+.nav.solid{background:rgba(8,39,31,.25);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:0 1px 0 rgba(255,255,255,.14);padding:calc(10*var(--u)) 0}
 .nav.solid .wrap{align-items:center}
 .nav.solid .logo img{height:calc(40*var(--u))}
 .nav.solid .pill{margin-top:0}
@@ -85,9 +85,8 @@ section{position:relative}
 .nav .nav-links a{color:var(--white);font:600 max(14px,calc(16*var(--u)))/1 "Open Sans",sans-serif;text-decoration:none;white-space:nowrap;transition:color .2s var(--ease)}
 .nav .nav-links a:hover{color:var(--teal)}
 .nav.solid .nav-links{margin-top:0}
-/* header test: see-through "glass" header, only with ?header=glass (remembered for the visit) */
-.glass .nav.solid{background:rgba(8,39,31,.25);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:0 1px 0 rgba(255,255,255,.14)}
-.glass .nav.solid.over-light{background:rgba(8,39,31,.72)}
+/* see-through header: deeper tint over light areas so the links stay readable */
+.nav.solid.over-light{background:rgba(8,39,31,.72)}
 
 /* ---------- hero (604) ---------- */
 .dots{background:var(--green) url("assets/v2/bg-dots.webp") center/cover no-repeat}
@@ -444,7 +443,6 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   .rv,.bubble{opacity:1!important;transform:none!important}
 }
 </style>
-<script>(()=>{try{const q=new URLSearchParams(location.search).get('header');if(q)sessionStorage.setItem('divide-header',q);if(sessionStorage.getItem('divide-header')==='glass')document.documentElement.classList.add('glass')}catch(e){}})()</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -648,7 +646,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   /* nav turns solid after the first scroll */
   const nav = $('#nav');
   let solid = null;
-  /* glass test: look at what is actually behind the header (left, middle, right) and deepen the tint over anything light */
+  /* see-through header: look at what is behind it (left, middle, right) and deepen the tint over anything light */
   const lightBehind = el => {
     for (let e = el; e && e !== document.documentElement; e = e.parentElement) {
       const cs = getComputedStyle(e);
@@ -660,7 +658,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   };
   let tintQueued = false;
   const tint = () => {
-    if (tintQueued || !document.documentElement.classList.contains('glass')) return;
+    if (tintQueued) return;
     tintQueued = true;
     requestAnimationFrame(() => {
       tintQueued = false;
